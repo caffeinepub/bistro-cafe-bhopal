@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bistro Cafe Bhopal — Warm Amber + Clean White Design System */
+
+/* Cabinet Grotesk — Display / Headlines */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* General Sans — Body */
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* === Bistro Cafe Palette === */
+    /* Background: warm off-white */
+    --background: 0.99 0.005 85;
+    /* Foreground: rich dark charcoal */
+    --foreground: 0.18 0.02 50;
+
+    /* Card: pure white */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 50;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 50;
+
+    /* Primary: Swiggy-inspired deep amber orange */
+    --primary: 0.62 0.19 42;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary: light warm beige */
+    --secondary: 0.96 0.01 85;
+    --secondary-foreground: 0.18 0.02 50;
+
+    /* Muted */
+    --muted: 0.95 0.008 85;
+    --muted-foreground: 0.52 0.01 50;
+
+    /* Accent: bright orange */
+    --accent: 0.66 0.2 45;
+    --accent-foreground: 1 0 0;
+
+    /* Destructive: red */
+    --destructive: 0.56 0.22 27;
+    --destructive-foreground: 1 0 0;
+
+    /* Border */
+    --border: 0.9 0.008 85;
+    --input: 0.92 0.008 85;
+    --ring: 0.62 0.19 42;
+
+    /* Charts */
+    --chart-1: 0.62 0.19 42;
+    --chart-2: 0.55 0.16 200;
+    --chart-3: 0.7 0.15 140;
+    --chart-4: 0.75 0.18 70;
+    --chart-5: 0.65 0.2 20;
+
+    /* Sidebar */
+    --sidebar: 0.98 0.005 85;
+    --sidebar-foreground: 0.18 0.02 50;
+    --sidebar-primary: 0.62 0.19 42;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.95 0.01 85;
+    --sidebar-accent-foreground: 0.18 0.02 50;
+    --sidebar-border: 0.9 0.008 85;
+    --sidebar-ring: 0.62 0.19 42;
+
+    /* Brand-specific tokens */
+    --brand-orange: 0.65 0.22 42;
+    --brand-orange-hover: 0.58 0.22 40;
+    --brand-orange-light: 0.96 0.05 42;
+    --brand-veg-green: 0.55 0.18 145;
+    --brand-nonveg-red: 0.56 0.22 27;
+    --brand-surface: 0.97 0.008 85;
+    --brand-divider: 0.93 0.006 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", system-ui, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    font-weight: 700;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbars but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Indian food type indicators */
+.veg-indicator {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid oklch(var(--brand-veg-green));
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.veg-indicator::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: oklch(var(--brand-veg-green));
+}
+
+.nonveg-indicator {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid oklch(var(--brand-nonveg-red));
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nonveg-indicator::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 7px solid oklch(var(--brand-nonveg-red));
+}
+
+/* ADD button - Swiggy style */
+.add-btn {
+  border: 1.5px solid oklch(var(--brand-orange));
+  color: oklch(var(--brand-orange));
+  background: white;
+  border-radius: 6px;
+  padding: 5px 18px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 80px;
+  text-align: center;
+}
+
+.add-btn:hover {
+  background: oklch(var(--brand-orange-light));
+}
+
+/* Qty stepper */
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  background: oklch(var(--brand-orange));
+  border-radius: 6px;
+  min-width: 80px;
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  color: white;
+  background: transparent;
+  border: none;
+  width: 28px;
+  height: 32px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.qty-stepper span {
+  flex: 1;
+  color: white;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+}
